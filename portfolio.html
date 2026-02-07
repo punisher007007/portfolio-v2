@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rohith Raj - Software Engineer</title>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Crimson+Pro:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #111111;
+            --text-primary: #e8e8e8;
+            --text-secondary: #888888;
+            --accent: #00ff88;
+            --accent-dim: #00cc6a;
+            --border: #222222;
+            --highlight: rgba(0, 255, 136, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Crimson Pro', serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .noise {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            opacity: 0.03;
+            z-index: 1000;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .hero-content {
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .terminal-line {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+            opacity: 0;
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+
+        .terminal-line:nth-child(1) { animation-delay: 0.2s; }
+        .terminal-line:nth-child(2) { animation-delay: 0.4s; }
+
+        .hero h1 {
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 600;
+            line-height: 1.1;
+            margin: 2rem 0;
+            letter-spacing: -0.02em;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out 0.6s forwards;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin-bottom: 3rem;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out 0.8s forwards;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: transparent;
+            color: var(--accent);
+            border: 2px solid var(--accent);
+            text-decoration: none;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            letter-spacing: 0.05em;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out 1s forwards;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--accent);
+            transition: left 0.3s ease;
+            z-index: -1;
+        }
+
+        .cta-button:hover::before {
+            left: 0;
+        }
+
+        .cta-button:hover {
+            color: var(--bg-primary);
+        }
+
+        /* Thinking Process Section */
+        .section {
+            padding: 8rem 0;
+            border-top: 1px solid var(--border);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: baseline;
+            gap: 1rem;
+            margin-bottom: 4rem;
+        }
+
+        .section-number {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            color: var(--accent);
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+
+        .problem-grid {
+            display: grid;
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .problem-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            padding: 3rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .problem-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 3px;
+            height: 0;
+            background: var(--accent);
+            transition: height 0.3s ease;
+        }
+
+        .problem-card:hover::before {
+            height: 100%;
+        }
+
+        .problem-card:hover {
+            border-color: var(--accent);
+            transform: translateX(5px);
+        }
+
+        .problem-tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 1rem;
+        }
+
+        .problem-title {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .problem-desc {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .problem-details {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+            margin-top: 0;
+        }
+
+        .problem-card.expanded .problem-details {
+            max-height: 2000px;
+            margin-top: 2rem;
+        }
+
+        .approach-section {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .approach-title {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 1rem;
+        }
+
+        .approach-steps {
+            list-style: none;
+            counter-reset: step-counter;
+        }
+
+        .approach-steps li {
+            counter-increment: step-counter;
+            position: relative;
+            padding-left: 3rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-secondary);
+        }
+
+        .approach-steps li::before {
+            content: counter(step-counter);
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 2rem;
+            height: 2rem;
+            background: var(--highlight);
+            border: 1px solid var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            color: var(--accent);
+        }
+
+        .outcome {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: var(--highlight);
+            border-left: 3px solid var(--accent);
+        }
+
+        .outcome-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 0.5rem;
+        }
+
+        .outcome-text {
+            color: var(--text-primary);
+            font-size: 1.1rem;
+        }
+
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .project-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            padding: 2.5rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .project-card::after {
+            content: '→';
+            position: absolute;
+            right: 2rem;
+            top: 2rem;
+            font-size: 1.5rem;
+            color: var(--accent);
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .project-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-5px);
+        }
+
+        .project-card:hover::after {
+            opacity: 1;
+            right: 1.5rem;
+        }
+
+        .project-type {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 1rem;
+        }
+
+        .project-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .project-description {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .project-highlights {
+            list-style: none;
+        }
+
+        .project-highlights li {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+            padding-left: 1rem;
+            position: relative;
+        }
+
+        .project-highlights li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+        }
+
+        /* Philosophy Section */
+        .philosophy {
+            background: var(--bg-secondary);
+            padding: 6rem 0;
+            margin-top: 8rem;
+        }
+
+        .philosophy-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .philosophy-quote {
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            line-height: 1.6;
+            margin-bottom: 2rem;
+            font-weight: 400;
+        }
+
+        .philosophy-author {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .principles {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-top: 4rem;
+            text-align: left;
+        }
+
+        .principle {
+            padding: 2rem;
+            border: 1px solid var(--border);
+            background: var(--bg-primary);
+        }
+
+        .principle-number {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 3rem;
+            color: var(--accent);
+            opacity: 0.3;
+            line-height: 1;
+            margin-bottom: 1rem;
+        }
+
+        .principle-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .principle-desc {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 8rem 0;
+            text-align: center;
+        }
+
+        .contact-title {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 600;
+            margin-bottom: 2rem;
+            letter-spacing: -0.02em;
+        }
+
+        .contact-subtitle {
+            font-size: 1.3rem;
+            color: var(--text-secondary);
+            margin-bottom: 3rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .contact-links {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .contact-link {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1rem;
+            color: var(--text-primary);
+            text-decoration: none;
+            padding: 1rem 2rem;
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        .contact-link:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        /* Footer */
+        .footer {
+            padding: 4rem 0;
+            border-top: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .footer-content {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Cursor Effect */
+        .cursor-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--accent);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.2s ease;
+            opacity: 0;
+        }
+
+        .cursor-outline {
+            width: 32px;
+            height: 32px;
+            border: 2px solid var(--accent);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9998;
+            transition: all 0.15s ease;
+            opacity: 0;
+        }
+
+        @media (max-width: 768px) {
+            .section {
+                padding: 4rem 0;
+            }
+
+            .problem-card {
+                padding: 2rem;
+            }
+
+            .cursor-dot,
+            .cursor-outline {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="noise"></div>
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline"></div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="terminal-line">$ whoami</div>
+                <div class="terminal-line">> software_engineer.find_solutions()</div>
+                <h1>Rohith Raj</h1>
+                <p class="hero-subtitle">
+                    I build systems that scale, solve problems that matter, and create experiences 
+                    that feel effortless. Open to opportunities across the US, willing to relocate.
+                </p>
+                <a href="#problems" class="cta-button">SEE HOW I THINK</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- How I Think Section -->
+    <section class="section" id="problems">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-number">01</span>
+                <h2 class="section-title">How I Approach Problems</h2>
+            </div>
+            <p style="color: var(--text-secondary); font-size: 1.2rem; max-width: 700px; margin-bottom: 2rem;">
+                Instead of listing frameworks and languages, let me show you how I think through real challenges. 
+                Click any scenario to see my process.
+            </p>
+
+            <div class="problem-grid">
+                <!-- Problem 1 -->
+                <div class="problem-card" onclick="toggleExpand(this)">
+                    <div class="problem-tag">Real Scenario</div>
+                    <h3 class="problem-title">Users abandon checkout after 3 steps</h3>
+                    <p class="problem-desc">
+                        E-commerce platform sees 60% of users drop off during payment flow. 
+                        Business is losing revenue, but adding more features isn't the answer.
+                    </p>
+                    <div class="problem-details">
+                        <div class="approach-section">
+                            <h4 class="approach-title">My Approach</h4>
+                            <ol class="approach-steps">
+                                <li>Instrument the funnel to identify exact friction points—not assumptions, but data on where users hesitate, retry, or leave</li>
+                                <li>Discover the payment provider API times out after 8 seconds, but our UI doesn't communicate progress or fallback</li>
+                                <li>Design an adaptive loading state that shows real-time status, implements retry logic, and provides alternative payment methods instantly</li>
+                                <li>Build an event-driven system that processes payments asynchronously while keeping users informed through websocket updates</li>
+                                <li>A/B test the new flow against the old one, measuring completion rate and time-to-purchase</li>
+                            </ol>
+                        </div>
+                        <div class="outcome">
+                            <div class="outcome-label">Outcome</div>
+                            <p class="outcome-text">
+                                Completion rate increased from 40% to 78%. Average checkout time reduced by 45 seconds. 
+                                The fix wasn't new features—it was understanding the user's mental model and system behavior.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Problem 2 -->
+                <div class="problem-card" onclick="toggleExpand(this)">
+                    <div class="problem-tag">Real Scenario</div>
+                    <h3 class="problem-title">Support team overwhelmed with repetitive questions</h3>
+                    <p class="problem-desc">
+                        Customer success team spends 70% of their time answering the same 20 questions. 
+                        Traditional chatbots feel robotic and frustrate users.
+                    </p>
+                    <div class="problem-details">
+                        <div class="approach-section">
+                            <h4 class="approach-title">My Approach</h4>
+                            <ol class="approach-steps">
+                                <li>Analyze support tickets to identify patterns—not just keywords, but the intent and context behind user questions</li>
+                                <li>Build a conversational system that understands natural language and retrieves relevant documentation contextually</li>
+                                <li>Create a semantic search layer that matches user questions to knowledge base articles based on meaning, not exact phrasing</li>
+                                <li>Design graceful handoffs to human agents when confidence is low, passing full conversation context</li>
+                                <li>Implement feedback loops where agents can correct and improve responses in real-time</li>
+                            </ol>
+                        </div>
+                        <div class="outcome">
+                            <div class="outcome-label">Outcome</div>
+                            <p class="outcome-text">
+                                Automated resolution of 63% of tier-1 support queries. Agent time freed up for complex issues. 
+                                User satisfaction scores increased because responses were instant, accurate, and felt human.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Problem 3 -->
+                <div class="problem-card" onclick="toggleExpand(this)">
+                    <div class="problem-tag">Real Scenario</div>
+                    <h3 class="problem-title">Manual document processing takes 3 hours per case</h3>
+                    <p class="problem-desc">
+                        Operations team manually extracts data from medical forms, insurance claims, and legal documents. 
+                        High error rate and bottlenecked workflow.
+                    </p>
+                    <div class="problem-details">
+                        <div class="approach-section">
+                            <h4 class="approach-title">My Approach</h4>
+                            <ol class="approach-steps">
+                                <li>Study the manual process step-by-step to understand what humans look for and why certain decisions are made</li>
+                                <li>Build a multi-stage pipeline: OCR extraction, entity recognition, field validation, and structured output generation</li>
+                                <li>Train a classification system on historical documents to categorize forms and route them correctly</li>
+                                <li>Design a confidence scoring system where low-confidence extractions are flagged for human review</li>
+                                <li>Create an interface where operators can correct errors inline, feeding improvements back into the system</li>
+                            </ol>
+                        </div>
+                        <div class="outcome">
+                            <div class="outcome-label">Outcome</div>
+                            <p class="outcome-text">
+                                Processing time reduced from 3 hours to 12 minutes per case. Error rate dropped by 82%. 
+                                Team shifted from data entry to exception handling and quality assurance—higher value work.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Problem 4 -->
+                <div class="problem-card" onclick="toggleExpand(this)">
+                    <div class="problem-tag">Real Scenario</div>
+                    <h3 class="problem-title">API rate limits breaking user workflows</h3>
+                    <p class="problem-desc">
+                        Third-party integration hits rate limits during peak hours, causing failed operations. 
+                        Users experience errors and blame our platform.
+                    </p>
+                    <div class="problem-details">
+                        <div class="approach-section">
+                            <h4 class="approach-title">My Approach</h4>
+                            <ol class="approach-steps">
+                                <li>Analyze traffic patterns to understand when and why rate limits are exceeded</li>
+                                <li>Implement intelligent request batching to group multiple operations into single API calls where possible</li>
+                                <li>Build a queue system with exponential backoff and jitter to retry failed requests without overwhelming the API</li>
+                                <li>Design a caching layer for frequently accessed data, reducing unnecessary API calls by 60%</li>
+                                <li>Create real-time monitoring and alerting to proactively identify capacity issues before users are affected</li>
+                            </ol>
+                        </div>
+                        <div class="outcome">
+                            <div class="outcome-label">Outcome</div>
+                            <p class="outcome-text">
+                                Rate limit errors reduced from 300+ per day to fewer than 5. User-facing errors decreased by 91%. 
+                                System became resilient to API provider outages with graceful degradation.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-number">02</span>
+                <h2 class="section-title">Notable Projects</h2>
+            </div>
+            <p style="color: var(--text-secondary); font-size: 1.2rem; max-width: 700px; margin-bottom: 2rem;">
+                Systems I've built that demonstrate technical depth and creative problem-solving.
+            </p>
+
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-type">AI-Powered System</div>
+                    <h3 class="project-title">Intelligent Document Parser</h3>
+                    <p class="project-description">
+                        Built a system that understands unstructured documents—invoices, contracts, medical records—and 
+                        extracts structured data with 95% accuracy. Handles poor scans, handwriting, and multi-language content.
+                    </p>
+                    <ul class="project-highlights">
+                        <li>Multi-stage extraction pipeline</li>
+                        <li>Context-aware entity recognition</li>
+                        <li>Human-in-the-loop validation</li>
+                        <li>Real-time processing at scale</li>
+                    </ul>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-type">Full-Stack Platform</div>
+                    <h3 class="project-title">Merchant Onboarding Engine</h3>
+                    <p class="project-description">
+                        Designed end-to-end onboarding system for payment processors. Automated fraud detection, 
+                        compliance checks, and document verification while maintaining sub-5-minute user experience.
+                    </p>
+                    <ul class="project-highlights">
+                        <li>Event-driven architecture</li>
+                        <li>Risk scoring algorithms</li>
+                        <li>Webhook integration framework</li>
+                        <li>Real-time status tracking</li>
+                    </ul>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-type">AI Assistant</div>
+                    <h3 class="project-title">Contextual Recommendation System</h3>
+                    <p class="project-description">
+                        Developed a recommendation engine that learns user preferences and context to suggest relevant 
+                        actions, content, and workflows. Adapts to user behavior without explicit configuration.
+                    </p>
+                    <ul class="project-highlights">
+                        <li>Behavioral pattern analysis</li>
+                        <li>Semantic similarity matching</li>
+                        <li>Personalization without PII</li>
+                        <li>Sub-100ms response time</li>
+                    </ul>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-type">Healthcare Platform</div>
+                    <h3 class="project-title">Patient Engagement Portal</h3>
+                    <p class="project-description">
+                        Created a patient-facing platform that surfaces personalized health insights and care recommendations. 
+                        HIPAA-compliant architecture handling sensitive medical data across 50+ clinics.
+                    </p>
+                    <ul class="project-highlights">
+                        <li>Secure data architecture</li>
+                        <li>Predictive analytics</li>
+                        <li>Provider workflow integration</li>
+                        <li>Accessibility standards (WCAG 2.1)</li>
+                    </ul>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-type">Developer Tool</div>
+                    <h3 class="project-title">API Testing & Monitoring Suite</h3>
+                    <p class="project-description">
+                        Built internal tooling for automated API testing, performance monitoring, and anomaly detection. 
+                        Catches regressions before they reach production with detailed failure analysis.
+                    </p>
+                    <ul class="project-highlights">
+                        <li>Contract-driven testing</li>
+                        <li>Performance regression detection</li>
+                        <li>Distributed tracing integration</li>
+                        <li>Automated incident reports</li>
+                    </ul>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-type">Data Pipeline</div>
+                    <h3 class="project-title">Real-Time Analytics Engine</h3>
+                    <p class="project-description">
+                        Architected a streaming data pipeline that processes millions of events daily, providing real-time 
+                        dashboards and automated alerting for business-critical metrics.
+                    </p>
+                    <ul class="project-highlights">
+                        <li>Event-driven processing</li>
+                        <li>Time-series optimization</li>
+                        <li>Anomaly detection</li>
+                        <li>Sub-second query latency</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Philosophy Section -->
+    <section class="philosophy">
+        <div class="container">
+            <div class="philosophy-content">
+                <p class="philosophy-quote">
+                    "The best code is the code that solves the problem elegantly, 
+                    scales gracefully, and disappears from the user's awareness."
+                </p>
+                <p class="philosophy-author">— My Engineering Philosophy</p>
+            </div>
+
+            <div class="principles">
+                <div class="principle">
+                    <div class="principle-number">01</div>
+                    <h3 class="principle-title">Outcomes Over Output</h3>
+                    <p class="principle-desc">
+                        I don't measure success by lines of code or features shipped. I measure it by 
+                        problems solved, users helped, and systems that keep working long after deployment.
+                    </p>
+                </div>
+
+                <div class="principle">
+                    <div class="principle-number">02</div>
+                    <h3 class="principle-title">Systems Thinking</h3>
+                    <p class="principle-desc">
+                        Every feature exists in a larger ecosystem. I design with awareness of how changes 
+                        ripple through the system, affect users, and impact the team maintaining it.
+                    </p>
+                </div>
+
+                <div class="principle">
+                    <div class="principle-number">03</div>
+                    <h3 class="principle-title">Iterate & Validate</h3>
+                    <p class="principle-desc">
+                        Perfect is the enemy of done. I ship fast, measure everything, learn from real usage, 
+                        and iterate based on evidence—not assumptions.
+                    </p>
+                </div>
+
+                <div class="principle">
+                    <div class="principle-number">04</div>
+                    <h3 class="principle-title">Empower Others</h3>
+                    <p class="principle-desc">
+                        The best engineers multiply their impact through others. I mentor, document, and build 
+                        tools that make the entire team more effective.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact">
+        <div class="container">
+            <h2 class="contact-title">Let's Build Something</h2>
+            <p class="contact-subtitle">
+                I'm currently open to new opportunities—full-time roles, contract work, or interesting problems to solve.
+            </p>
+            <div class="contact-links">
+                <a href="mailto:rohithraj.da@gmail.com" class="contact-link">rohithraj.da@gmail.com</a>
+                <a href="tel:+15617264402" class="contact-link">+1 (561) 726-4402</a>
+                <a href="https://linkedin.com/in/rohithraj65" class="contact-link" target="_blank">LinkedIn</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p>© 2025 Rohith Raj. Built with intention.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Toggle problem card expansion
+        function toggleExpand(card) {
+            card.classList.toggle('expanded');
+        }
+
+        // Custom cursor effect
+        const cursorDot = document.querySelector('.cursor-dot');
+        const cursorOutline = document.querySelector('.cursor-outline');
+
+        window.addEventListener('mousemove', (e) => {
+            cursorDot.style.left = e.clientX + 'px';
+            cursorDot.style.top = e.clientY + 'px';
+            cursorDot.style.opacity = '1';
+            
+            cursorOutline.style.left = (e.clientX - 16) + 'px';
+            cursorOutline.style.top = (e.clientY - 16) + 'px';
+            cursorOutline.style.opacity = '0.5';
+        });
+
+        // Cursor hover effects
+        const interactiveElements = document.querySelectorAll('a, button, .problem-card, .project-card');
+        interactiveElements.forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                cursorDot.style.transform = 'scale(1.5)';
+                cursorOutline.style.transform = 'scale(1.5)';
+            });
+            el.addEventListener('mouseleave', () => {
+                cursorDot.style.transform = 'scale(1)';
+                cursorOutline.style.transform = 'scale(1)';
+            });
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.problem-card, .project-card, .principle').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
